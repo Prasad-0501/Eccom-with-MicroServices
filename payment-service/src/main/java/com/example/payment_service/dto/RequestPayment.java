@@ -1,0 +1,21 @@
+package com.example.payment_service.dto;
+
+import com.example.payment_service.Enum.PaymentMethod;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class RequestPayment {
+		  @NotNull
+          String orderId;
+		@Positive
+        private BigDecimal amount;
+		@NotNull private PaymentMethod paymentMethod;
+}

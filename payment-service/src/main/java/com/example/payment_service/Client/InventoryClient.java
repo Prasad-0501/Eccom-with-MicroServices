@@ -1,0 +1,17 @@
+package com.example.payment_service.Client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@FeignClient("inventory-service")
+public interface InventoryClient {
+
+    @PostMapping("/api/inventory/{orderId}/commit")
+    void commitInventory(@PathVariable String orderId);
+
+    @PostMapping("/api/inventory/{orderId}/rollback")
+    void rollbackInventory(@PathVariable String orderId);
+
+
+}

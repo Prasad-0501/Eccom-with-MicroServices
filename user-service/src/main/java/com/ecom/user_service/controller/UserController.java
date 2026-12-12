@@ -1,0 +1,39 @@
+package com.ecom.user_service.controller;
+
+import com.ecom.user_service.dto.LoginRequestDto;
+import com.ecom.user_service.dto.LoginResponseDto;
+import com.ecom.user_service.dto.UserCreateRequestDto;
+import com.ecom.user_service.dto.UserResponseDto;
+import com.ecom.user_service.service.UserService;
+import jakarta.validation.Valid;
+import lombok.Getter;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+    @Autowired
+    private UserService userService;
+@PostMapping("/register")
+    public ResponseEntity<UserResponseDto> register( @Valid @RequestBody UserCreateRequestDto dto){
+        UserResponseDto created= userService.register(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto dto){
+    LoginResponseDto resp = userService.login(dto);
+    return   ResponseEntity.ok(resp);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDto> getById(@PathVariable Long id , Authentication authentication){
+    UserResponseDto dto = userService.getById(id);
+    return ResponseEntity.ok(dto);
+    }
+
+}

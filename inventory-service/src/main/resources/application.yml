@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092  # this address of kafka broker
+
+    consumer:
+      group-id: inventory-group # this thing make sure that no two services gets the same msg
+      auto-offset-reset: earliest  #
+      key-deserializer: org.kafka.common.serialization.Stringdeserializer # it simply deserializes the key that comes from kafka bz key was serialized first
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*" #defines which java classes are allowed to deserialize here we have define * means all are classes are allowed
+
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
